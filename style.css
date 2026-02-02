@@ -1,0 +1,130 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+}
+
+/* 🌆 Cityscape background */
+body {
+  margin: 0;
+  height: 100vh;
+  background: url("city.jpg") no-repeat center center / cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Soft pink overlay for readability */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 182, 193, 0.35);
+  z-index: 0;
+}
+
+/* Main card */
+.container {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  z-index: 3;
+}
+
+/* Message text */
+.message {
+  font-size: 1.4rem;
+  margin-bottom: 30px;
+  opacity: 0;
+  animation: fadeIn 0.6s forwards;
+}
+
+/* Buttons */
+.btn {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  background: #ff335a;
+  transform: scale(1.05);
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* 🍫 Floating chocolates */
+.chocolate {
+  position: fixed;
+  top: -50px;
+  width: 44px;
+  height: 26px;
+  background: #5a2a0c;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fall linear infinite;
+  opacity: 0.9;
+  z-index: 1;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* 🎈 Floating balloons */
+.balloon {
+  position: fixed;
+  bottom: -80px;
+  width: 30px;
+  height: 40px;
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+  opacity: 0.85;
+  z-index: 1;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 20px;
+  background: #555;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-120vh);
+  }
+}
